@@ -25,7 +25,7 @@ impl UI for SelectableUnit {
 }
 
 impl UnitWithTexture for SelectableUnit {
-    fn texture(&self) -> Texture2D { self.texture }
+    fn texture(&self) -> Texture2D { self.texture.clone() }
 }
 
 

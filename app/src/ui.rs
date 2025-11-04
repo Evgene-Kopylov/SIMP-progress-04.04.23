@@ -38,7 +38,7 @@ pub trait UnitWithTexture: UI {
     fn draw_texture(&self, deform: f32) {
         let d = deform;
         draw_texture_ex(
-            self.texture(),
+            &self.texture(),
             (self.pos().x - self.size() * d * 0.5) * self.zoom() + self.d().x,
             (self.pos().y - self.size() * 0.5) * self.zoom() + self.d().y,
             self.unit_color(),
