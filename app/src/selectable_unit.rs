@@ -85,7 +85,7 @@ impl SelectableUnit {
 
         // поворот юнита в сторону курсора
         if !self.order.is_empty() {
-            self.rotation = self.rotation % f32::to_radians(360.);
+            self.rotation %= f32::to_radians(360.);
             let mut dx = self.pos.x - self.order[0].x;
             if dx == 0f32 {
                 dx += 1f32;
@@ -96,12 +96,11 @@ impl SelectableUnit {
                 dy += 1f32;
             };
 
-            let a;
-            if dx >= 0f32 {
-                a = (dy / dx).atan();
+            let a = if dx >= 0f32 {
+                (dy / dx).atan()
             } else {
-                a = (dy / dx).atan() - f32::to_radians(180.);
-            }
+                (dy / dx).atan() - f32::to_radians(180.)
+            };
 
             // останавливаться перед целью
             if dx.powf(2f32) + dy.powf(2f32) < (UNIT_SIZE / 2.).powf(2f32) {

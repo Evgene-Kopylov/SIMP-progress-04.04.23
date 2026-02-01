@@ -42,24 +42,22 @@ impl SelectorFrame {
         }
 
         // выделение области
-        if is_mouse_button_released(MouseButton::Left) {
-            if (unit.pos.x * unit.zoom + unit.d.x) < self.point1.x.max(self.point2.x)
-                && (unit.pos.x * unit.zoom + unit.d.x) > self.point1.x.min(self.point2.x)
-                && (unit.pos.y * unit.zoom + unit.d.y) < self.point1.y.max(self.point2.y)
-                && (unit.pos.y * unit.zoom + unit.d.y) > self.point1.y.min(self.point2.y)
-            {
-                unit.selected = true;
-            }
+        if is_mouse_button_released(MouseButton::Left)
+            && (unit.pos.x * unit.zoom + unit.d.x) < self.point1.x.max(self.point2.x)
+            && (unit.pos.x * unit.zoom + unit.d.x) > self.point1.x.min(self.point2.x)
+            && (unit.pos.y * unit.zoom + unit.d.y) < self.point1.y.max(self.point2.y)
+            && (unit.pos.y * unit.zoom + unit.d.y) > self.point1.y.min(self.point2.y)
+        {
+            unit.selected = true;
         }
 
         // одиночный клик
-        if is_mouse_button_pressed(MouseButton::Left) {
-            if (mouse_position.x - (unit.pos.x * unit.zoom + unit.d.x)).powf(2f32)
+        if is_mouse_button_pressed(MouseButton::Left)
+            && (mouse_position.x - (unit.pos.x * unit.zoom + unit.d.x)).powf(2f32)
                 + (mouse_position.y - (unit.pos.y * unit.zoom + unit.d.y)).powf(2f32)
                 < (UNIT_SIZE * unit.zoom / 2.).powf(2f32)
-            {
-                unit.selected = true;
-            }
+        {
+            unit.selected = true;
         }
     }
 }
