@@ -84,7 +84,7 @@ impl SelectableUnit {
         }
 
         // поворот юнита в сторону курсора
-        if self.order.len() > 0 {
+        if !self.order.is_empty() {
             self.rotation = self.rotation % f32::to_radians(360.);
             let mut dx = self.pos.x - self.order[0].x;
             if dx == 0f32 {
