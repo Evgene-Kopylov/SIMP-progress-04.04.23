@@ -1,6 +1,5 @@
 use macroquad::color::{DARKGRAY, GRAY};
-use macroquad::prelude::{YELLOW, Color};
-
+use macroquad::prelude::{Color, YELLOW};
 
 pub const GROUND_COLOR: Color = GRAY;
 pub const UNIT_COLOR: Color = DARKGRAY;
