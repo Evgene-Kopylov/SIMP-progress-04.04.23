@@ -1,6 +1,6 @@
 use macroquad::prelude::*;
 use crate::settings::{UNIT_ROTATION_SPEED};
-use crate::{UNIT_COLOR, UNIT_SIZE, UNIT_SPEED};
+use crate::{UNIT_SIZE, UNIT_SPEED};
 use crate::ui::{UI, UnitWithTexture};
 
 pub(crate) struct SelectableUnit {
